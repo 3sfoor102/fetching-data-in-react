@@ -1,6 +1,6 @@
 // src/services/students.js
 
-const BASE_URL = 'https://student-names-api.onrender.com/students'
+const BASE_URL = `${import.meta.env.VITE_BACK_END_SERVER_URL}/students`
 
 const index = async () => {
   const res = await fetch(BASE_URL)
@@ -25,6 +25,7 @@ const show = async (id) => {
 }
 
 const create = async (formData) => {
+  console.log(formData)
   const res = await fetch(BASE_URL, {
     method: 'POST',
     headers: {
